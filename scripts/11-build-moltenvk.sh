@@ -155,7 +155,7 @@ includedir=\${prefix}/include
 
 Name: Vulkan-Loader
 Description: MoltenVK Vulkan implementation
-Version: 1.3.280
+Version: 1.4.309
 Libs: -L\${libdir} -lMoltenVK -framework Metal -framework Foundation -framework QuartzCore -framework CoreGraphics
 Cflags: -I\${includedir}
 EOF
@@ -167,7 +167,7 @@ cat >"$PREFIX/share/vulkan/icd.d/MoltenVK_icd.json" <<EOF
   "file_format_version": "1.0.0",
   "ICD": {
     "library_path": "$PREFIX/lib/libMoltenVK.a",
-    "api_version": "1.3.0"
+    "api_version": "1.4.0"
   }
 }
 EOF

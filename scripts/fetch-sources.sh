@@ -54,8 +54,8 @@ clone_pin dav1d      https://code.videolan.org/videolan/dav1d.git        1.5.0
 clone_pin libdovi    https://github.com/quietvoid/dovi_tool.git          2.1.2
 clone_pin lcms2      https://github.com/mm2/Little-CMS.git               lcms2.16
 clone_pin shaderc    https://github.com/google/shaderc.git               v2024.3
-clone_pin MoltenVK   https://github.com/KhronosGroup/MoltenVK.git        v1.2.11 recursive
-clone_pin libplacebo https://github.com/haasn/libplacebo.git             v7.360.1 recursive
+clone_pin MoltenVK   https://github.com/KhronosGroup/MoltenVK.git        v1.4.2 recursive
+clone_pin libplacebo https://github.com/haasn/libplacebo.git             v7.387.0 recursive
 # Apple FFmpeg / mpv forks (override with FFMPEG_SRC / MPV_SRC).
 # Clone into the repo only when the destination is missing.
 ensure_apple_src() {
@@ -63,7 +63,7 @@ ensure_apple_src() {
   local url="$2"
   local marker="$3"
   local label="$4"
-  if [[ -d "$dest/$marker" ]]; then
+  if [[ -e "$dest/$marker" ]]; then
     echo "==> $label source: $dest"
     return 0
   fi
@@ -77,7 +77,7 @@ ensure_apple_src() {
   if ! git clone --depth 1 --branch master "$url" "$dest" 2>/dev/null; then
     git clone "$url" "$dest"
   fi
-  if [[ ! -d "$dest/$marker" ]]; then
+  if [[ ! -e "$dest/$marker" ]]; then
     echo "ERROR: cloned $label is incomplete: $dest (missing $marker)" >&2
     exit 1
   fi
