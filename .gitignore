@@ -1,0 +1,7 @@
+build/
+dist/
+src/
+testdata/
+*.log
+.DS_Store
+patches/
